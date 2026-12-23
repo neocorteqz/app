@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 /**
  * Database bootstrap using PDO.
  *
@@ -11,6 +9,9 @@ declare(strict_types=1);
  *
  * @package App
  */
+
+declare(strict_types=1);
+
 namespace App;
 
 use PDO;

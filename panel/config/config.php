@@ -1,4 +1,5 @@
 <?php
+
 /**
  * ApexNode Configuration
  *
