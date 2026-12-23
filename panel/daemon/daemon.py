@@ -407,7 +407,8 @@ async def console(sid: int, payload: ConsoleIn):
         log_line(sid, f"> {payload.cmd}", "system")
         return {"ok": True}
     except Exception as e:
-        return {"ok": False, "reason": str(e)}
+        log_line(sid, f"[daemon] console command delivery failed: {type(e).__name__}: {e}", "error")
+        return {"ok": False, "reason": "internal_error"}
 
 
 @app.get("/api/daemon/health")
