@@ -446,7 +446,7 @@ async def modpack_install(sid: int):
         await loop.run_in_executor(None, install_modpack_if_needed, s)
         return {"ok": True}
     except Exception as e:
-        return {"ok": False, "error": str(e)}
+        return {"ok": False, "error": "internal error during modpack install"}
 
 
 @app.post("/api/daemon/modpack/install-async/{sid}")
