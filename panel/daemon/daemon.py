@@ -430,7 +430,8 @@ async def modpack_preview(source: str, ref: str):
     except pack_resolver.ResolveError as e:
         return {"ok": False, "error": str(e)}
     except Exception as e:
-        return {"ok": False, "error": f"{type(e).__name__}: {e}"}
+        log_line(0, f"[daemon] modpack preview failed: {type(e).__name__}: {e}", "error")
+        return {"ok": False, "error": "internal error during modpack preview"}
 
 
 @app.post("/api/daemon/modpack/install/{sid}")
