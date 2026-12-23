@@ -428,7 +428,8 @@ async def modpack_preview(source: str, ref: str):
         data = await loop.run_in_executor(None, pack_resolver.preview, source, ref, cf_key)
         return {"ok": True, "data": data}
     except pack_resolver.ResolveError as e:
-        return {"ok": False, "error": str(e)}
+        log_line(0, f"[daemon] modpack preview resolve failed: {type(e).__name__}: {e}", "warn")
+        return {"ok": False, "error": "failed to preview modpack"}
     except Exception as e:
         log_line(0, f"[daemon] modpack preview failed: {type(e).__name__}: {e}", "error")
         return {"ok": False, "error": "internal error during modpack preview"}
