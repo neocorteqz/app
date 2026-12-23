@@ -211,7 +211,7 @@ li{margin:8px 0}
         <p><a href="<?= $escape($base . '/login') ?>">Sign in to your panel</a></p>
         <p>Remove install.php using your hosting file manager. Game-server operations require the separately installed daemon and game runtimes.</p>
     </section>
-<?php else : ?>
+    <?php else : ?>
     <p>Upload the panel files, create an empty MySQL/MariaDB database in your hosting dashboard, and complete this form. No terminal commands are used.</p>
     <ul><?php foreach ($checks as $label => $ok) :
         ?><li><?= $ok ? '✓' : '✗' ?> <?= $escape($label) ?></li><?php
@@ -224,7 +224,7 @@ li{margin:8px 0}
     <h2>Database</h2>
         <?php foreach (['db_host' => ['Host', 'localhost'], 'db_port' => ['Port', '3306'], 'db_name' => ['Database name', ''], 'db_user' => ['Database user', '']] as $key => $field) :
             ?><label for="<?= $key ?>"><?= $field[0] ?></label><input id="<?= $key ?>" name="<?= $key ?>" required value="<?= $escape($_POST[$key] ?? $field[1]) ?>"><?php
-    endforeach; ?>
+        endforeach; ?>
     <label for="db_pass">Database password</label><input id="db_pass" name="db_pass" type="password" autocomplete="new-password">
     <h2>Administrator</h2>
     <label for="admin">Username</label><input id="admin" name="admin" required maxlength="64" value="<?= $escape($_POST['admin'] ?? '') ?>">
@@ -234,7 +234,7 @@ li{margin:8px 0}
     <p>The panel will use this directory and detect its URL automatically. Game-server services are configured separately.</p>
     <button <?= in_array(false, $checks, true) ? 'disabled' : '' ?>>Install web panel</button>
     </form>
-<?php endif; ?>
+    <?php endif; ?>
 </main>
 </body>
 </html>
